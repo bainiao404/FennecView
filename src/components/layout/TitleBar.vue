@@ -9,8 +9,38 @@
                 <remove-icon />
             </button>
             <button class="control-btn maximize" @click="toggleMaximize" :title="isMaximized ? '向下还原' : '最大化'">
-                <fullscreen-exit-icon v-if="isMaximized" />
-                <fullscreen-icon v-else />
+                <!-- 还原：两窗叠放 -->
+                <svg
+                    v-if="isMaximized"
+                    class="control-svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true">
+                    <path
+                        d="M8.5 5.5H17a1 1 0 0 1 1 1V15"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="square" />
+                    <rect
+                        x="4.5"
+                        y="8.5"
+                        width="11"
+                        height="11"
+                        rx="1.3"
+                        stroke="currentColor"
+                        stroke-width="1.8" />
+                </svg>
+                <!-- 最大化：经典单方框，与最小化/关闭线条同调 -->
+                <svg v-else class="control-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect
+                        x="5.75"
+                        y="5.75"
+                        width="12.5"
+                        height="12.5"
+                        rx="1.3"
+                        stroke="currentColor"
+                        stroke-width="1.8" />
+                </svg>
             </button>
             <button class="control-btn close" @click="closeWindow" title="关闭">
                 <close-icon />
@@ -21,7 +51,7 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import { RemoveIcon, CloseIcon, FullscreenIcon, FullscreenExitIcon } from 'tdesign-icons-vue-next'
+import { RemoveIcon, CloseIcon } from 'tdesign-icons-vue-next'
 
 defineEmits(['enter-mini'])
 
@@ -131,6 +161,12 @@ onUnmounted(() => {
 
 .control-btn:hover {
     background: var(--bg-dark-hover, #333333);
+}
+
+.control-svg {
+    width: 1em;
+    height: 1em;
+    display: block;
 }
 
 .control-btn.close:hover {
